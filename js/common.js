@@ -430,3 +430,27 @@ apply();document.querySelectorAll('[data-nav]').forEach(a=>{if(location.pathname
     @media(max-width:760px) { body.vpa-timeline-trong-dong {background-attachment:scroll,scroll !important} }
   `;document.head.appendChild(style);
 })();
+
+
+/* BẢN VÁ TRỢ LÝ: thêm mục sau Video trên mọi trang; không thay dữ liệu khác. */
+(()=>{
+  const nav=document.querySelector('.topbar .navlinks');
+  if(!nav) return;
+  let a=nav.querySelector('[data-nav="tro-ly.html"]');
+  if(!a){
+    a=document.createElement('a'); a.href='tro-ly.html';a.dataset.nav='tro-ly.html';
+    const icon=document.createElement('i');icon.textContent='✧';
+    a.append(icon,document.createTextNode('Trợ lý'));
+    const videos=nav.querySelector('[data-nav="videos.html"]');
+    const exam=nav.querySelector('[data-nav="exam.html"]');
+    if(videos) videos.insertAdjacentElement('afterend',a);
+    else if(exam)nav.insertBefore(a,exam);
+    else nav.appendChild(a);
+  }
+  if(location.pathname.endsWith('/tro-ly.html')) a.classList.add('active');
+  if(!document.getElementById('vpa-ai-nav-responsive')){
+    const style=document.createElement('style');style.id='vpa-ai-nav-responsive';
+    style.textContent=`@media(min-width:1121px){.topbar .navlinks{gap:2px}.topbar .navlinks a{padding:11px 9px;font-size:.79rem;white-space:nowrap}}\n@media(min-width:851px) and (max-width:1200px){.topbar .navlinks{display:none;position:absolute;top:100%;left:0;right:0;background:var(--green,#263523);padding:12px 22px 20px;flex-direction:column;align-items:stretch;box-shadow:0 15px 24px #1116;z-index:35}.topbar .navlinks.open{display:flex}.topbar .menu-toggle{display:block}}`;
+    document.head.appendChild(style);
+  }
+})();

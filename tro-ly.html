@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="theme-color" content="#263523">
+ <title>Trợ lý AI lịch sử | Lịch sử QĐND Việt Nam</title>
+ <meta name="description" content="Trợ lý AI giải đáp kiến thức lịch sử Quân đội nhân dân Việt Nam, kèm nguồn tư liệu tham khảo.">
+ <link rel="stylesheet" href="style.css">
+ <link rel="stylesheet" href="css/assistant.css">
+</head>
+<body class="ai-assistant-page">
+<nav class="topbar">
+ <a class="brand" href="index.html"><img src="assets/quan-huy-qdndvn.webp" alt="Quân huy Quân đội nhân dân Việt Nam"><span><b>LỊCH SỬ QUÂN ĐỘI</b><small>QUÂN ĐỘI NHÂN DÂN VIỆT NAM</small></span></a>
+ <button class="menu-toggle" type="button" aria-label="Mở menu điều hướng" aria-expanded="false" onclick="const el=document.querySelector('.navlinks');el.classList.toggle('open');this.setAttribute('aria-expanded',String(el.classList.contains('open')))">☰</button>
+ <div class="navlinks">
+  <a data-nav="index.html" href="index.html"><i>◷</i>Timeline</a>
+  <a data-nav="heroes.html" href="heroes.html"><i>✥</i>Anh hùng</a>
+  <a data-nav="truyen-thong.html" href="truyen-thong.html"><i>✦</i>Truyền thống</a>
+  <a data-nav="videos.html" href="videos.html"><i>▶</i>Video</a>
+  <a data-nav="tro-ly.html" href="tro-ly.html"><i>✧</i>Trợ lý</a>
+  <a data-nav="exam.html" href="exam.html"><i>✓</i>Kiểm tra</a>
+  <a data-nav="settings.html" href="settings.html"><i>⚙</i>Cài đặt</a>
+ </div>
+</nav>
+<main class="ai-main">
+  <section class="ai-hero">
+    <div class="ai-hero-icon"><img src="assets/assistant/lich-su-bot.webp" alt="Linh vật robot Trợ lý AI lịch sử"></div>
+    <div class="ai-hero-copy">
+      <div class="section-kicker">CÙNG KHÁM PHÁ LỊCH SỬ</div>
+      <h1>Trợ lý AI lịch sử</h1>
+      <p>Giải đáp câu hỏi về lịch sử Việt Nam, đặc biệt là lịch sử, truyền thống và các Anh hùng của Quân đội nhân dân Việt Nam, với nguồn tư liệu để kiểm chứng.</p>
+      <div class="ai-hero-tags"><span>✦ Hỏi đáp trực tiếp</span><span>⌕ Tìm kiếm tư liệu</span><span>▣ Nguồn tham khảo</span></div>
+    </div>
+  </section>
+  <section class="ai-chat" aria-label="Hộp thoại với Trợ lý AI">
+   <header class="ai-chat-header">
+     <div class="ai-chat-person"><img src="assets/assistant/lich-su-bot.webp" alt="" aria-hidden="true"><div><strong>Trợ lý tri thức lịch sử</strong><small id="aiStatus" aria-live="polite">Đang kiểm tra kết nối</small></div></div>
+     <button type="button" class="ai-reset" id="aiReset" title="Bắt đầu cuộc trò chuyện mới">↻ Trò chuyện mới</button>
+   </header>
+   <div class="ai-chat-log" id="aiChatLog" role="log" aria-live="polite" aria-relevant="additions text">
+     <div class="ai-message ai-bot"><div class="ai-bubble"><p>Xin chào! Tôi là <strong>Trợ lý AI lịch sử</strong>. Bạn có thể hỏi về các mốc lịch sử, chiến dịch, Anh hùng LLVTND và 9 truyền thống của Quân đội.</p><p>Tôi sẽ ưu tiên dẫn nguồn từ các cơ quan, nhà xuất bản và báo chí chính thống. Những câu ngoài chủ đề sẽ được nhắc để quay lại nội dung lịch sử.</p></div></div>
+   </div>
+   <div class="ai-suggestions" id="aiSuggestions" aria-label="Câu hỏi gợi ý">
+    <button type="button" data-question="Đội Việt Nam Tuyên truyền Giải phóng quân được thành lập như thế nào?">Đội Việt Nam Tuyên truyền Giải phóng quân ra đời ra sao?</button>
+    <button type="button" data-question="Nêu ý nghĩa lịch sử của chiến thắng Điện Biên Phủ năm 1954.">Ý nghĩa Điện Biên Phủ 1954</button>
+    <button type="button" data-question="9 truyền thống của Quân đội nhân dân Việt Nam gồm những gì?">9 truyền thống QĐNDVN</button>
+    <button type="button" data-question="Vai trò của lực lượng vũ trang trong Đại thắng mùa Xuân 1975?">Đại thắng mùa Xuân 1975</button>
+   </div>
+   <form class="ai-composer" id="aiForm">
+    <label for="aiInput" class="ai-sr-only">Nội dung câu hỏi lịch sử</label>
+    <textarea id="aiInput" rows="2" maxlength="500" placeholder="Nhập câu hỏi về lịch sử Quân đội nhân dân Việt Nam..." required></textarea>
+    <button type="submit" id="aiSend"><span>Gửi câu hỏi</span> <span aria-hidden="true">➤</span></button>
+   </form>
+   <p class="ai-note">AI có thể nhầm lẫn. Hãy kiểm tra liên kết nguồn trước khi sử dụng trong bài nghiên cứu. Không nhập thông tin riêng tư, mật hoặc tài liệu nội bộ.</p>
+  </section>
+</main>
+<footer class="footer">GIỮ GÌN TRUYỀN THỐNG · TIẾP BƯỚC CHA ANH · XÂY DỰNG QUÂN ĐỘI CÁCH MẠNG, CHÍNH QUY, TINH NHUỆ, HIỆN ĐẠI</footer>
+<script src="js/common.js"></script>
+<script src="data/assistant-config.js"></script>
+<script src="js/assistant.js"></script>
+</body></html>
