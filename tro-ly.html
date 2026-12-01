@@ -5,7 +5,7 @@
  <meta name="viewport" content="width=device-width,initial-scale=1">
  <meta name="theme-color" content="#263523">
  <title>Trợ lý AI lịch sử | Lịch sử QĐND Việt Nam</title>
- <meta name="description" content="Trợ lý AI giải đáp kiến thức lịch sử Quân đội nhân dân Việt Nam, kèm nguồn tư liệu tham khảo.">
+ <meta name="description" content="Trợ lý AI hỏi đáp toàn bộ lịch sử Việt Nam qua các thời kỳ, bao gồm lịch sử Quân đội nhân dân Việt Nam.">
  <link rel="stylesheet" href="style.css">
  <link rel="stylesheet" href="css/assistant.css">
 </head>
@@ -29,7 +29,7 @@
     <div class="ai-hero-copy">
       <div class="section-kicker">CÙNG KHÁM PHÁ LỊCH SỬ</div>
       <h1>Trợ lý AI lịch sử</h1>
-      <p>Giải đáp câu hỏi về lịch sử Việt Nam, đặc biệt là lịch sử, truyền thống và các Anh hùng của Quân đội nhân dân Việt Nam, với nguồn tư liệu để kiểm chứng.</p>
+      <p>Hỏi đáp lịch sử Việt Nam từ thời dựng nước đến hiện đại: các triều đại, sự kiện, danh nhân, di tích, kháng chiến và lịch sử Quân đội nhân dân Việt Nam. Không giới hạn trong nội dung Timeline.</p>
       <div class="ai-hero-tags"><span>✦ Hỏi đáp trực tiếp</span><span>⌕ Tìm kiếm tư liệu</span><span>▣ Nguồn tham khảo</span></div>
     </div>
   </section>
@@ -39,17 +39,18 @@
      <button type="button" class="ai-reset" id="aiReset" title="Bắt đầu cuộc trò chuyện mới">↻ Trò chuyện mới</button>
    </header>
    <div class="ai-chat-log" id="aiChatLog" role="log" aria-live="polite" aria-relevant="additions text">
-     <div class="ai-message ai-bot"><div class="ai-bubble"><p>Xin chào! Tôi là <strong>Trợ lý AI lịch sử</strong>. Bạn có thể hỏi về các mốc lịch sử, chiến dịch, Anh hùng LLVTND và 9 truyền thống của Quân đội.</p><p>Tôi sẽ ưu tiên dẫn nguồn từ các cơ quan, nhà xuất bản và báo chí chính thống. Những câu ngoài chủ đề sẽ được nhắc để quay lại nội dung lịch sử.</p></div></div>
+     <div class="ai-message ai-bot"><div class="ai-bubble"><p>Xin chào! Tôi là <strong>Trợ lý AI lịch sử</strong>. Bạn có thể hỏi về <strong>toàn bộ lịch sử Việt Nam</strong> qua các thời kỳ: vua Hùng, Hai Bà Trưng, các triều đại, danh nhân, kháng chiến, lịch sử Quân đội nhân dân Việt Nam và <strong>mọi anh hùng, liệt sĩ, tướng lĩnh, danh nhân Việt Nam</strong> — kể cả những người chưa có trong danh sách Anh hùng của website.</p><p>Khi có tư liệu tham khảo, tôi sẽ hiển thị liên kết để bạn kiểm chứng. Với câu trả lời từ kiến thức của mô hình, hãy đối chiếu nguồn chính thống trước khi trích dẫn. Các câu ngoài chủ đề lịch sử Việt Nam sẽ được nhắc lại phạm vi.</p></div></div>
    </div>
    <div class="ai-suggestions" id="aiSuggestions" aria-label="Câu hỏi gợi ý">
-    <button type="button" data-question="Đội Việt Nam Tuyên truyền Giải phóng quân được thành lập như thế nào?">Đội Việt Nam Tuyên truyền Giải phóng quân ra đời ra sao?</button>
+    <button type="button" data-question="Trình bày những nét chính về cuộc khởi nghĩa Hai Bà Trưng năm 40.">Khởi nghĩa Hai Bà Trưng</button>
     <button type="button" data-question="Nêu ý nghĩa lịch sử của chiến thắng Điện Biên Phủ năm 1954.">Ý nghĩa Điện Biên Phủ 1954</button>
-    <button type="button" data-question="9 truyền thống của Quân đội nhân dân Việt Nam gồm những gì?">9 truyền thống QĐNDVN</button>
+    <button type="button" data-question="Anh hùng Lực lượng vũ trang nhân dân La Văn Cầu là ai?">Anh hùng La Văn Cầu</button>
+    <button type="button" data-question="Anh hùng Võ Thị Sáu có những đóng góp gì?">Anh hùng Võ Thị Sáu</button>
     <button type="button" data-question="Vai trò của lực lượng vũ trang trong Đại thắng mùa Xuân 1975?">Đại thắng mùa Xuân 1975</button>
    </div>
    <form class="ai-composer" id="aiForm">
     <label for="aiInput" class="ai-sr-only">Nội dung câu hỏi lịch sử</label>
-    <textarea id="aiInput" rows="2" maxlength="500" placeholder="Nhập câu hỏi về lịch sử Quân đội nhân dân Việt Nam..." required></textarea>
+    <textarea id="aiInput" rows="2" maxlength="500" placeholder="Nhập câu hỏi về toàn bộ lịch sử Việt Nam..." required></textarea>
     <button type="submit" id="aiSend"><span>Gửi câu hỏi</span> <span aria-hidden="true">➤</span></button>
    </form>
    <p class="ai-note">AI có thể nhầm lẫn. Hãy kiểm tra liên kết nguồn trước khi sử dụng trong bài nghiên cứu. Không nhập thông tin riêng tư, mật hoặc tài liệu nội bộ.</p>
