@@ -58,7 +58,7 @@
       const footer = createNode('div', 'ai-sources');
       footer.appendChild(createNode('div', 'ai-sources-title', 'Nguồn tham khảo để kiểm chứng'));
       const list = createNode('ul', 'ai-source-list');
-      for (const s of sources.slice(0, 7)) {
+      for (const s of sources.slice(0, 12)) {
         let url;
         try {
           url = new URL(s.url);
@@ -99,7 +99,7 @@
 
   function normalizeSources(raw) {
     if (!Array.isArray(raw)) return [];
-    return raw.slice(0, 7).filter(s => s && typeof s.url === 'string')
+    return raw.slice(0, 12).filter(s => s && typeof s.url === 'string')
       .map(s => ({url: s.url.slice(0, 2048), title: String(s.title || '').slice(0, 180)}));
   }
 
@@ -186,19 +186,20 @@
 
     busy = true;
     send.disabled = true;
-    setStatus('Đang tra cứu nguồn lịch sử…', '');
+    setStatus('Đang tra cứu nhiều nguồn và tổng hợp câu trả lời…', '');
     const waiting = loading();
     const controller = new AbortController();
     const requestInfo = {cancelForNavigation: false};
     activeController = controller;
     activeRequest = requestInfo;
-    const timeout = setTimeout(() => controller.abort(), 55000);
+    const timeout = setTimeout(() => controller.abort(), 100000);
 
     try {
       const response = await fetch(endpoint + '/api/chat', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({question: job.question, history: job.context}),
+        // Only send compact context; full answers remain in localStorage.
+        body: JSON.stringify({question: job.question, history: job.context.slice(-8).map(m => ({role: m.role, content: String(m.content || '').slice(0, m.role === 'user' ? 500 : 1000)}))}),
         signal: controller.signal,
         credentials: 'omit'
       });
