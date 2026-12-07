@@ -58,7 +58,7 @@
       const footer = createNode('div', 'ai-sources');
       footer.appendChild(createNode('div', 'ai-sources-title', 'Nguồn tham khảo để kiểm chứng'));
       const list = createNode('ul', 'ai-source-list');
-      for (const s of sources.slice(0, 12)) {
+      for (const s of sources.slice(0, 2)) {
         let url;
         try {
           url = new URL(s.url);
@@ -186,13 +186,13 @@
 
     busy = true;
     send.disabled = true;
-    setStatus('Đang tra cứu nhiều nguồn và tổng hợp câu trả lời…', '');
+    setStatus('Đang tra cứu đúng chủ đề và tổng hợp câu trả lời… (bài dài cần thêm thời gian)', '');
     const waiting = loading();
     const controller = new AbortController();
     const requestInfo = {cancelForNavigation: false};
     activeController = controller;
     activeRequest = requestInfo;
-    const timeout = setTimeout(() => controller.abort(), 100000);
+    const timeout = setTimeout(() => controller.abort(), 300000);
 
     try {
       const response = await fetch(endpoint + '/api/chat', {
