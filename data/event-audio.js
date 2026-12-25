@@ -10,7 +10,7 @@
 window.EVENT_AUDIO_FILES = {
   // GIAI ĐOẠN 1: Thời kỳ Các tổ chức tiền thân (12/9/1930 – 26/12/1944)
   // 0:0 — 12/9/1930 – Tháng 5/1931: Hình thành và hoạt động của các đội Tự vệ Đỏ trong cao trào Xô viết Nghệ Tĩnh.
-  "0:0": "",
+  "0:0": "audio/events/19301931.mp3",
   // 0:1 — 27/9/1940 – 14/2/1941: Khởi nghĩa Bắc Sơn và thành lập Đội du kích Bắc Sơn (tiền thân trực tiếp đầu tiên).
   "0:1": "",
   // 0:2 — 23/11/1940 – Tháng 12/1940: Thành lập và chiến đấu của Lực lượng vũ trang Nam Kỳ trong Khởi nghĩa Nam Kỳ.
